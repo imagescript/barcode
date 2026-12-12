@@ -1,6 +1,6 @@
 {
   "name": "@imagescript/barcode",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "1D and 2D barcodes (QR, Data Matrix, Aztec, PDF417, EAN, Code 128, ...) as ImageScript images, pixel-perfect",
   "license": "MIT",
   "type": "module",
