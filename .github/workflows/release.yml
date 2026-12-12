@@ -1,0 +1,71 @@
+name: release
+
+# publishing a GitHub release with the tag v<version> publishes that version to npm (with provenance, through trusted
+# publishing) and JSR (through GitHub OIDC, no tokens). The tag must match the version in package.json and jsr.json
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      dist-tag: ${{ steps.check.outputs.dist-tag }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: check
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const tag = process.env.TAG, version = tag.replace(/^v/, "");
+            const npm = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
+            const jsr = JSON.parse(fs.readFileSync("jsr.json", "utf8")).version;
+            if (!/^v\d+\.\d+\.\d+(-[\w.]+)?$/.test(tag)) throw new Error(`tag ${tag} is not v<semver>`);
+            if (npm !== version || jsr !== version) throw new Error(`tag ${tag}, package.json ${npm}, jsr.json ${jsr}`);
+          '
+          echo "dist-tag=$([ "$PRERELEASE" = true ] && echo next || echo latest)" >> "$GITHUB_OUTPUT"
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+
+  test:
+    needs: check
+    uses: ./.github/workflows/ci.yml
+
+  npm:
+    needs: [check, test]
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@imagescript/barcode?activeTab=versions
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.x
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      # prepack builds dist; trusted publishing needs npm 11.5.1 or newer, which node 24 ships. npm only lets a package
+      # that exists have a trusted publisher, so the first release used a short-lived token (the NPM_TOKEN secret);
+      # without the secret, npm authenticates through OIDC
+      - run: npm publish --provenance --access public --tag "$DIST_TAG"
+        env:
+          DIST_TAG: ${{ needs.check.outputs.dist-tag }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  jsr:
+    needs: [check, npm]
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/jsr.yml

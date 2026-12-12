@@ -2,6 +2,13 @@
 
 1D and 2D barcodes as [ImageScript](https://github.com/imagescript/ImageScript) images: QR codes, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128, GS1, postal codes and the rest of the about 100 symbologies of [bwip-js](https://github.com/metafloor/bwip-js), which does the encoding. Bars and modules are drawn on whole pixels, without anti-aliasing.
 
+Try it in the browser: **[barcode.imagescript.dev](https://barcode.imagescript.dev)**, a generator made with this package.
+
+```sh
+npm install @imagescript/barcode imagescript
+deno add jsr:@imagescript/barcode
+```
+
 ```js
 import { renderBarcode } from '@imagescript/barcode';
 
