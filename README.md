@@ -1,5 +1,10 @@
 # @imagescript/barcode
 
+[![npm](https://img.shields.io/npm/v/@imagescript/barcode?style=flat-square&color=e85d8c&label=npm)](https://www.npmjs.com/package/@imagescript/barcode)
+[![JSR](https://jsr.io/badges/@imagescript/barcode?style=flat-square)](https://jsr.io/@imagescript/barcode)
+[![license](https://img.shields.io/npm/l/@imagescript/barcode?style=flat-square)](LICENSE)
+[![Generator](https://img.shields.io/badge/try_it-barcode.imagescript.dev-141821?style=flat-square)](https://barcode.imagescript.dev)
+
 1D and 2D barcodes as [ImageScript](https://github.com/imagescript/ImageScript) images: QR codes, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128, GS1, postal codes and the rest of the about 100 symbologies of [bwip-js](https://github.com/metafloor/bwip-js), which does the encoding. Bars and modules are drawn on whole pixels, without anti-aliasing.
 
 Try it in the browser: **[barcode.imagescript.dev](https://barcode.imagescript.dev)**, a generator made with this package.
