@@ -1,3 +1,16 @@
+/**
+ * 1D and 2D barcodes (QR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 and about 100 more) as ImageScript images.
+ * bwip-js does the encoding; bars and modules are drawn on whole pixels, without anti-aliasing.
+ *
+ * ```ts
+ * import { renderBarcode } from '@imagescript/barcode';
+ *
+ * const qr = renderBarcode('https://imagescript.dev', { format: 'qrcode', scale: 8 });
+ * const png = await qr.encodePNG();
+ * ```
+ *
+ * @module
+ */
 import { Image } from 'imagescript';
 import * as bwip from '@bwip-js/generic';
 import type { BwippOptions } from '@bwip-js/generic';
@@ -6,6 +19,7 @@ import { maskDrawing, type Mask } from './raster.ts';
 // (raw is only on the default export, though the types declare the functions as named exports)
 const { render, raw, loadFont } = (bwip as unknown as { default: typeof bwip }).default;
 
+/** The options of {@link renderBarcode}: the symbology, size, margin, colors and text */
 export interface BarcodeOptions {
     /**
      * The symbology, by bwip-js's name: for example `'qrcode'`, `'datamatrix'`, `'azteccode'`, `'pdf417'`, `'ean13'`,
