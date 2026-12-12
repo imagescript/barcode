@@ -10,9 +10,11 @@
 Try it in the browser: **[barcode.imagescript.dev](https://barcode.imagescript.dev)**, a generator made with this package.
 
 ```sh
-npm install @imagescript/barcode imagescript
+npm install @imagescript/barcode
 deno add jsr:@imagescript/barcode
 ```
+
+ImageScript is a peer dependency: npm, pnpm and Bun install it with the package.
 
 ```js
 import { renderBarcode } from '@imagescript/barcode';
