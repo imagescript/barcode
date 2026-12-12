@@ -21,4 +21,6 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
+      # package.json makes deno resolve the npm dependencies from node_modules
+      - run: deno install
       - run: deno publish
