@@ -1,0 +1,11 @@
+{
+  "name": "@imagescript/barcode",
+  "version": "0.1.0",
+  "license": "MIT",
+  "exports": "./src/index.ts",
+  "imports": {
+    "imagescript": "jsr:@matmen/imagescript@^4.3.0",
+    "@bwip-js/generic": "npm:@bwip-js/generic@^4.11.4"
+  },
+  "publish": { "include": ["src", "README.md", "LICENSE"] }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "@imagescript/barcode",
+  "version": "0.1.0",
+  "description": "1D and 2D barcodes (QR, Data Matrix, Aztec, PDF417, EAN, Code 128, ...) as ImageScript images, pixel-perfect",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node tests/run.js"
+  },
+  "dependencies": {
+    "@bwip-js/generic": "^4.11.4"
+  },
+  "peerDependencies": {
+    "imagescript": "^4.3.0"
+  },
+  "devDependencies": {
+    "@bwip-js/node": "^4.11.4",
+    "imagescript": "^4.3.0",
+    "jsqr": "^1.4.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imagescript/barcode.git"
+  },
+  "keywords": ["barcode", "qr", "qrcode", "datamatrix", "ean", "code128", "imagescript"]
+}
