@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@bwip-js/generic": "4.11.4",
-    "imagescript": "4.3.0"
+    "imagescript": "4.5.1"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "7.3.1",
